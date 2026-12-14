@@ -1,0 +1,79 @@
+{
+  "structure_confirmed": false,
+  "structure_note": "The UK has not yet published its working-group structure or ministerial calendar. The groups below follow the standard G20 architecture and will be updated when the official programme is released.",
+  "tracks": [
+    {
+      "id": "leaders",
+      "name": "Leaders' Summit",
+      "description": "Heads of government. Sets the direction and signs the final declaration in Manchester on 27 and 28 November 2027.",
+      "groups": []
+    },
+    {
+      "id": "sherpa",
+      "name": "Sherpa Track",
+      "description": "Led by each leader's personal representative. Covers the non-financial agenda and negotiates the leaders' declaration. The UK Sherpa is Michael Ellam.",
+      "groups": [
+        "Trade & Investment",
+        "Digital Economy & AI",
+        "Energy Transitions",
+        "Climate & Environment",
+        "Health",
+        "Development",
+        "Employment",
+        "Education",
+        "Agriculture",
+        "Anti-Corruption",
+        "Research & Innovation",
+        "Women's Empowerment",
+        "Culture",
+        "Tourism",
+        "Disaster Risk Reduction"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance Track",
+      "description": "Finance ministers and central bank governors. Led for the UK by HM Treasury and the Bank of England. Covers the global economy, debt, tax, financial regulation and development finance.",
+      "groups": [
+        "Framework (global economy)",
+        "International Financial Architecture",
+        "Infrastructure",
+        "Sustainable Finance",
+        "Financial Inclusion",
+        "International Taxation",
+        "Financial Sector Issues",
+        "Finance & Health"
+      ]
+    },
+    {
+      "id": "ministerial",
+      "name": "Ministerial meetings",
+      "description": "Meetings of ministers by portfolio through the year, held around the UK. Dates and locations have not yet been published.",
+      "groups": [
+        "Finance Ministers & Central Bank Governors",
+        "Foreign Ministers",
+        "Trade Ministers",
+        "Digital & AI Ministers",
+        "Energy Ministers",
+        "Health Ministers",
+        "Development Ministers",
+        "Labour & Employment Ministers"
+      ]
+    },
+    {
+      "id": "engagement",
+      "name": "Engagement groups",
+      "description": "Independent groups that feed recommendations to the presidency. The CBI chairs the business group, the B20, in 2027.",
+      "groups": [
+        "B20 (Business)",
+        "T20 (Think tanks)",
+        "C20 (Civil society)",
+        "L20 (Labour)",
+        "W20 (Women)",
+        "Y20 (Youth)",
+        "S20 (Science)",
+        "U20 (Cities)"
+      ]
+    }
+  ]
+}

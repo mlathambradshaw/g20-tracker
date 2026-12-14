@@ -1,0 +1,74 @@
+[
+  {
+    "id": "growth",
+    "name": "Growth & opportunity",
+    "priority": true,
+    "description": "The headline theme the UK has set for its presidency: stable global growth, fair trade and investment, and making growth felt at home."
+  },
+  {
+    "id": "ai",
+    "name": "AI & technology",
+    "priority": true,
+    "description": "International standards and safeguards for artificial intelligence, including the proposed Manchester Compact on AI, plus digital infrastructure and data."
+  },
+  {
+    "id": "private-capital",
+    "name": "Private capital mobilisation",
+    "priority": true,
+    "description": "Getting institutional and private money into infrastructure, clean energy and emerging markets, including blended finance and guarantees."
+  },
+  {
+    "id": "illicit-finance",
+    "name": "Illicit finance",
+    "priority": true,
+    "description": "Money laundering, kleptocracy, sanctions evasion, beneficial ownership transparency and asset recovery."
+  },
+  {
+    "id": "debt",
+    "name": "Global debt",
+    "priority": true,
+    "description": "Sovereign debt distress and restructuring, the Common Framework, and financing for low-income countries."
+  },
+  {
+    "id": "trade",
+    "name": "Trade & investment",
+    "priority": false,
+    "description": "Tariffs, supply chains, WTO reform, investment flows and economic security."
+  },
+  {
+    "id": "energy-climate",
+    "name": "Energy & climate",
+    "priority": false,
+    "description": "Energy security, clean power, critical minerals, climate finance and the energy transition."
+  },
+  {
+    "id": "health",
+    "name": "Global health",
+    "priority": false,
+    "description": "Health systems and financing, pandemic preparedness, antimicrobial resistance and the use of AI in healthcare."
+  },
+  {
+    "id": "development",
+    "name": "Development & MDB reform",
+    "priority": false,
+    "description": "Reform of the World Bank, IMF and regional development banks, aid, and the wider financing-for-development agenda."
+  },
+  {
+    "id": "tax",
+    "name": "International tax",
+    "priority": false,
+    "description": "The global minimum tax, taxation of multinationals and wealth, and cooperation between tax authorities."
+  },
+  {
+    "id": "financial-stability",
+    "name": "Financial stability & regulation",
+    "priority": false,
+    "description": "Financial Stability Board work, banking and non-bank regulation, cross-border payments, crypto-assets and stablecoins."
+  },
+  {
+    "id": "geopolitics",
+    "name": "Security & geopolitics",
+    "priority": false,
+    "description": "Who attends and who does not, the wars in Ukraine and the Middle East, and relations between the major powers as they bear on the G20."
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "_help": "type: govuk (GOV.UK search API), rss (any RSS/Atom feed) or gnews (Google News search, headline only). Set enabled to false to switch a source off. focused=true means every item from the feed is about the G20, so the keyword check is skipped.",
+  "sources": [
+    {"name": "UK G20 Presidency (official site)", "type": "rss", "url": "", "category": "official", "focused": true, "enabled": false,
+     "note": "Not yet published. When the official site launches, add its news feed address here and set enabled to true."},
+
+    {"name": "GOV.UK", "type": "govuk", "query": "G20", "category": "official", "enabled": true},
+    {"name": "GOV.UK", "type": "govuk", "query": "G20 presidency", "category": "official", "enabled": true},
+    {"name": "Bank of England", "type": "rss", "url": "https://www.bankofengland.co.uk/rss/news", "category": "official", "enabled": true},
+    {"name": "Bank of England speeches", "type": "rss", "url": "https://www.bankofengland.co.uk/rss/speeches", "category": "official", "enabled": true},
+
+    {"name": "CBI", "type": "gnews", "query": "site:cbi.org.uk (G20 OR B20)", "category": "business", "enabled": true},
+    {"name": "B20 coverage", "type": "gnews", "query": "\"B20\" CBI 2027", "category": "business", "enabled": true},
+
+    {"name": "G20 Watch", "type": "rss", "url": "https://g20watch.substack.com/feed", "category": "think_tank", "focused": true, "enabled": true},
+    {"name": "Group of Nations", "type": "rss", "url": "https://groupofnations.com/feed/", "category": "think_tank", "enabled": true},
+    {"name": "Chatham House", "type": "rss", "url": "https://www.chathamhouse.org/path/whatsnew.xml", "category": "think_tank", "enabled": true},
+    {"name": "Institute for Government", "type": "rss", "url": "https://www.instituteforgovernment.org.uk/rss.xml", "category": "think_tank", "enabled": true},
+    {"name": "Bond", "type": "rss", "url": "https://www.bond.org.uk/feed/", "category": "think_tank", "enabled": true},
+    {"name": "Bruegel", "type": "rss", "url": "https://www.bruegel.org/rss.xml", "category": "think_tank", "enabled": true},
+    {"name": "OMFIF", "type": "rss", "url": "https://www.omfif.org/feed/", "category": "think_tank", "enabled": true},
+    {"name": "Atlantic Council", "type": "rss", "url": "https://www.atlanticcouncil.org/feed/", "category": "think_tank", "enabled": true},
+    {"name": "SAIIA", "type": "rss", "url": "https://saiia.org.za/feed/", "category": "think_tank", "enabled": true},
+    {"name": "E3G", "type": "rss", "url": "https://www.e3g.org/feed/", "category": "think_tank", "enabled": true},
+    {"name": "CSIS", "type": "rss", "url": "https://www.csis.org/rss.xml", "category": "think_tank", "enabled": true},
+    {"name": "Britain's World", "type": "rss", "url": "https://www.britainsworld.org.uk/feed", "category": "think_tank", "enabled": true},
+
+    {"name": "The Guardian", "type": "rss", "url": "https://www.theguardian.com/world/g20/rss", "category": "media", "focused": true, "enabled": true},
+    {"name": "BBC News", "type": "rss", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "category": "media", "enabled": true},
+    {"name": "Politico Europe", "type": "rss", "url": "https://www.politico.eu/feed/", "category": "media", "enabled": true},
+    {"name": "PoliticsHome", "type": "rss", "url": "https://www.politicshome.com/news/rss", "category": "media", "enabled": true}
+  ]
+}

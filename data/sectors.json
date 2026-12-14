@@ -1,0 +1,14 @@
+[
+  {"id": "financial-services", "name": "Financial services"},
+  {"id": "technology", "name": "Technology & AI"},
+  {"id": "energy", "name": "Energy & clean power"},
+  {"id": "manufacturing", "name": "Advanced manufacturing"},
+  {"id": "life-sciences", "name": "Life sciences & healthcare"},
+  {"id": "infrastructure", "name": "Infrastructure & construction"},
+  {"id": "professional-services", "name": "Professional services"},
+  {"id": "transport", "name": "Transport & logistics"},
+  {"id": "retail", "name": "Retail & consumer goods"},
+  {"id": "food", "name": "Food & agriculture"},
+  {"id": "defence", "name": "Defence & aerospace"},
+  {"id": "education-creative", "name": "Education & creative industries"}
+]

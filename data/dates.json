@@ -1,0 +1,47 @@
+{
+  "summit_date": "2027-11-27",
+  "phases": [
+    {"id": "handover", "label": "Handover", "when": "December 2026", "start": "2026-12-01", "detail": "The US presidency closes in Miami and the UK takes over."},
+    {"id": "priorities", "label": "Priorities set", "when": "Early 2027", "start": "2027-01-01", "detail": "The UK publishes its formal priorities."},
+    {"id": "meetings", "label": "Ministerials & working groups", "when": "Spring to autumn 2027", "start": "2027-03-01", "detail": "Meetings around the UK develop the detail."},
+    {"id": "drafting", "label": "Declaration drafted", "when": "Autumn 2027", "start": "2027-09-15", "detail": "Sherpas negotiate the text leaders will sign."},
+    {"id": "summit", "label": "Leaders' Summit", "when": "27-28 November 2027", "start": "2027-11-27", "detail": "Manchester Central Convention Centre."}
+  ],
+  "dates": [
+    {
+      "date": "2026-12-14", "label": "14-15 December 2026",
+      "title": "G20 Leaders' Summit, Miami",
+      "detail": "Final summit of the US presidency. The UK takes over afterwards.",
+      "status": "confirmed", "public": true,
+      "source_url": "https://www.gov.uk/government/news/prime-minister-putting-british-values-back-on-the-world-stage-as-he-heads-to-g20-in-miami"
+    },
+    {
+      "date": "2027-02-01", "label": "Early 2027",
+      "title": "UK presidency priorities published",
+      "detail": "The government has said it will set out its formal priorities early in the year.",
+      "status": "expected", "public": true,
+      "source_url": ""
+    },
+    {
+      "date": "2027-07-08", "label": "8-9 July 2027",
+      "title": "Finance Track meeting, Edinburgh",
+      "detail": "Not yet confirmed in a public source. Hidden from the site until it is (set \"public\" to true).",
+      "status": "expected", "public": false,
+      "source_url": ""
+    },
+    {
+      "date": "2027-11-27", "label": "27-28 November 2027",
+      "title": "G20 Leaders' Summit, Manchester",
+      "detail": "Manchester Central Convention Centre. The first G20 summit in the UK since London 2009.",
+      "status": "confirmed", "public": true,
+      "source_url": "https://www.gov.uk/government/news/manchester-to-host-world-leaders-at-the-2027-g20-summit"
+    },
+    {
+      "date": "2028-01-01", "label": "2028",
+      "title": "UK takes the G7 presidency; South Korea takes the G20",
+      "detail": "The UK chairs the G7 the year after its G20 presidency.",
+      "status": "expected", "public": true,
+      "source_url": ""
+    }
+  ]
+}

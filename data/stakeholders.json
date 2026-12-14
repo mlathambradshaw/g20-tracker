@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Andy Burnham",
+    "role": "Prime Minister",
+    "group": "UK government",
+    "why": "Chairs the Manchester summit and sets the presidency's priorities. Has proposed a Manchester Compact on AI.",
+    "aliases": ["Burnham", "Prime Minister"],
+    "source_url": "https://www.gov.uk/government/news/prime-minister-putting-british-values-back-on-the-world-stage-as-he-heads-to-g20-in-miami"
+  },
+  {
+    "name": "John Healey",
+    "role": "Chancellor of the Exchequer",
+    "group": "UK government",
+    "why": "Leads the Finance Track with the Bank of England: debt, tax, financial regulation and private capital.",
+    "aliases": ["Healey", "Chancellor"],
+    "source_url": "https://www.gov.uk/government/ministers/chancellor-of-the-exchequer"
+  },
+  {
+    "name": "Jonathan Reynolds",
+    "role": "Business, Innovation, Science and Trade Secretary",
+    "group": "UK government",
+    "why": "Responsible for trade and for the government's relationship with business through the presidency.",
+    "aliases": ["Reynolds", "Business Secretary", "Trade Secretary"],
+    "source_url": "https://www.gov.uk/government/ministers"
+  },
+  {
+    "name": "Ed Miliband",
+    "role": "Foreign Secretary",
+    "group": "UK government",
+    "why": "Leads the foreign ministers' meetings and the development agenda through the FCDO.",
+    "aliases": ["Miliband", "Foreign Secretary"],
+    "source_url": "https://www.gov.uk/government/ministers"
+  },
+  {
+    "name": "Michael Ellam",
+    "role": "UK G20 Sherpa; Second Permanent Secretary, Cabinet Office",
+    "group": "Officials & advisers",
+    "why": "The Prime Minister's representative in the G20. Runs the Sherpa Track and negotiates the leaders' declaration.",
+    "aliases": ["Ellam", "UK Sherpa", "G20 Sherpa"],
+    "source_url": "https://www.gov.uk/government/news/new-second-permanent-secretary-appointed-to-the-cabinet-office"
+  },
+  {
+    "name": "Gordon Brown",
+    "role": "Prime Minister's Special Reviewer on Global Finance and Cooperation",
+    "group": "Officials & advisers",
+    "why": "Chaired the 2009 London G20. Advises on how international finance cooperation can support growth and resilience ahead of the presidency.",
+    "aliases": ["Brown"],
+    "source_url": "https://www.gov.uk/government/news/appointment-of-gordon-brown-as-the-prime-ministers-special-reviewer-on-global-finance-and-cooperation"
+  },
+  {
+    "name": "Shriti Vadera",
+    "role": "External Adviser to the Chancellor on the G20",
+    "group": "Officials & advisers",
+    "why": "Advises the Chancellor on delivery of the G20 and on innovative international finance. Appointed until 31 July 2027.",
+    "aliases": ["Vadera", "Baroness Vadera"],
+    "source_url": "https://www.gov.uk/government/news/shriti-vadera-appointed-as-external-adviser-to-the-chancellor"
+  },
+  {
+    "name": "Andrew Bailey",
+    "role": "Governor of the Bank of England",
+    "group": "Officials & advisers",
+    "why": "Co-chairs the meetings of finance ministers and central bank governors with the Chancellor.",
+    "aliases": ["Bailey", "Bank of England Governor"],
+    "source_url": "https://www.bankofengland.co.uk/about/people/andrew-bailey"
+  },
+  {
+    "name": "CBI",
+    "role": "Chair of the B20 in 2027",
+    "group": "Business",
+    "why": "Runs the official business engagement group, which gathers recommendations from companies across the G20 for leaders.",
+    "aliases": ["Confederation of British Industry", "B20"],
+    "source_url": "https://www.cbi.org.uk/about-us/international/"
+  }
+]

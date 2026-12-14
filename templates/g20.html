@@ -1,0 +1,448 @@
+{% extends "base.html" %}
+
+{% block title %}G20 Tracker — Bradshaw Advisory{% endblock %}
+
+{% block header_links %}
+<a href="{{ burnham_url }}" style="font-family:var(--head); text-transform:uppercase; letter-spacing:.05em; font-size:.78rem; font-weight:700; color:var(--pink-soft); text-decoration:none;">Burnham Tracker ↗</a>
+{% endblock %}
+
+{% block head %}
+<style>
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:16px 18px; margin-bottom:18px; }
+  .panel-title { font-family:var(--head); font-size:1rem; font-weight:700; color:var(--text); text-transform:uppercase; letter-spacing:.04em; }
+  .panel-sub { font-size:.8rem; color:var(--muted); line-height:1.5; margin-top:5px; max-width:900px; }
+  .mini-title { font-family:var(--head); font-size:.72rem; font-weight:700; color:var(--pink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+
+  .badge { display:inline-block; padding:1px 8px; font-size:.64rem; font-weight:700; border-radius:999px; text-transform:uppercase; letter-spacing:.05em; font-family:var(--head); white-space:nowrap; }
+  .st-signal   { background:rgba(255,255,255,.08); color:#a8a8b0; }
+  .st-proposal { background:rgba(76,160,167,.18); color:var(--teal-soft); }
+  .st-agreed   { background:rgba(234,82,120,.18); color:var(--pink-soft); }
+  .im-opportunity { color:var(--teal-soft); border:1px solid rgba(76,160,167,.5); }
+  .im-risk        { color:var(--pink-soft); border:1px solid rgba(234,82,120,.5); }
+  .im-mixed       { color:#caa24a; border:1px solid rgba(202,162,74,.5); }
+  .flag-say { color:#0a0a0a; background:var(--teal-soft); }
+  .pill { display:inline-block; padding:1px 8px; font-size:.68rem; font-weight:600; background:rgba(255,255,255,.05); color:#cfcfd6; border:1px solid var(--border); border-radius:999px; white-space:nowrap; }
+  .uk-tag { font-family:var(--head); font-size:.58rem; letter-spacing:.06em; text-transform:uppercase; color:var(--pink-soft); margin-left:6px; white-space:nowrap; }
+
+  /* Hero */
+  .hero { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
+  .countdown { text-align:right; }
+  .countdown .num { font-family:var(--head); font-size:2.6rem; font-weight:800; color:var(--pink); line-height:1; }
+  .countdown .lbl { font-size:.78rem; color:var(--muted); }
+  .phases { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
+  .phase { border-top:3px solid var(--border); padding-top:8px; }
+  .phase.done { border-top-color:#5a3540; }
+  .phase.now { border-top-color:var(--pink); }
+  .phase .ph-when { font-size:.68rem; color:var(--faint); text-transform:uppercase; letter-spacing:.05em; }
+  .phase .ph-label { font-family:var(--head); text-transform:uppercase; font-size:.88rem; font-weight:700; color:var(--muted); letter-spacing:.03em; margin:2px 0; }
+  .phase.now .ph-label { color:var(--text); }
+  .phase .ph-detail { font-size:.74rem; color:var(--faint); line-height:1.4; }
+  .phase .ph-now { font-family:var(--head); font-size:.6rem; letter-spacing:.06em; color:var(--pink-soft); text-transform:uppercase; }
+
+  /* Bars */
+  .row { display:grid; grid-template-columns:minmax(120px, 230px) 1fr 30px; align-items:center; gap:10px; padding:7px 0; cursor:pointer; border-bottom:1px solid var(--border); }
+  .row:last-child { border-bottom:none; }
+  .row:hover .row-label, .row.active .row-label { color:var(--pink-soft); }
+  .row-label { font-size:.8rem; color:var(--muted); text-align:right; }
+  .bar { display:flex; height:13px; border-radius:3px; overflow:hidden; background:#1f1f1f; }
+  .seg-signal{background:#3f3f46;} .seg-proposal{background:var(--teal);} .seg-agreed{background:var(--pink);}
+  .seg-opportunity{background:var(--teal);} .seg-risk{background:var(--pink);} .seg-mixed{background:#caa24a;}
+  .row-count { font-size:.74rem; color:var(--faint); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; vertical-align:middle; margin-right:4px; }
+
+  /* Tiles */
+  .tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:12px; }
+  .tile { background:#101010; border:1px solid var(--border); border-radius:5px; padding:10px 12px; cursor:pointer; text-align:left; color:inherit; font-family:inherit; }
+  .tile:hover, .tile.active { border-color:var(--pink); }
+  .tile-name { font-size:.82rem; color:var(--text); line-height:1.3; }
+  .tile-count { font-size:.72rem; color:var(--faint); margin:3px 0 7px; }
+
+  /* Developments */
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 4px; }
+  .filters select { flex:1 1 150px; max-width:240px; padding:7px 10px; font-size:.8rem; font-family:var(--body); background:#101010; color:var(--text); border:1px solid var(--border); border-radius:4px; }
+  .active-filter { font-size:.78rem; color:var(--muted); margin:8px 0 0; }
+  .clear { background:none; border:none; color:var(--pink-soft); cursor:pointer; font-family:var(--body); font-size:.78rem; text-decoration:underline; padding:0; }
+  .dev { padding:14px 0; border-bottom:1px solid var(--border); }
+  .dev:last-child { border-bottom:none; }
+  .dev-head { font-size:1rem; color:var(--text); line-height:1.4; font-weight:600; }
+  .dev-sum { font-size:.86rem; color:var(--muted); line-height:1.55; margin-top:5px; }
+  .dev-meta { margin-top:9px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .dev-where { font-size:.72rem; color:var(--faint); }
+  .dev-src { font-size:.74rem; color:var(--faint); margin-top:7px; }
+  .dev-src a { color:var(--teal-soft); text-decoration:none; }
+  .dev-src a:hover { text-decoration:underline; }
+  .note { margin-top:9px; padding:8px 10px; background:#101010; border-left:3px solid var(--border); font-size:.8rem; color:var(--muted); line-height:1.5; }
+  .note.opportunity { border-left-color:var(--teal); } .note.risk { border-left-color:var(--pink); } .note.mixed { border-left-color:#caa24a; }
+  .say { margin-top:9px; font-size:.8rem; color:var(--teal-soft); }
+
+  /* Tracks */
+  .tracks { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin-top:12px; }
+  .track { background:#101010; border:1px solid var(--border); border-radius:5px; padding:12px 14px; }
+  .track-name { font-family:var(--head); text-transform:uppercase; letter-spacing:.04em; font-weight:700; font-size:.92rem; color:var(--text); cursor:pointer; background:none; border:none; padding:0; }
+  .track-name:hover { color:var(--pink-soft); }
+  .track-desc { font-size:.78rem; color:var(--muted); line-height:1.5; margin:5px 0 9px; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; }
+  .chip { font-size:.7rem; padding:2px 8px; border-radius:999px; border:1px solid var(--border); color:var(--faint); background:none; font-family:var(--body); cursor:default; }
+  .chip.has { color:var(--text); border-color:rgba(234,82,120,.55); cursor:pointer; }
+  .chip.has:hover { background:rgba(234,82,120,.15); }
+
+  /* People and dates */
+  .people { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:12px; }
+  .person { background:#101010; border:1px solid var(--border); border-radius:5px; padding:12px 14px; }
+  .person-name { font-family:var(--head); text-transform:uppercase; letter-spacing:.03em; font-weight:700; font-size:.95rem; color:var(--text); }
+  .person-role { font-size:.76rem; color:var(--pink-soft); margin:2px 0 6px; line-height:1.35; }
+  .person-why { font-size:.78rem; color:var(--muted); line-height:1.5; }
+  .person-foot { margin-top:8px; font-size:.72rem; color:var(--faint); display:flex; justify-content:space-between; gap:8px; }
+  .person-foot a, .linkish { color:var(--teal-soft); text-decoration:none; background:none; border:none; padding:0; font-family:var(--body); font-size:.72rem; cursor:pointer; }
+  .date-row { display:grid; grid-template-columns:150px 1fr; gap:14px; padding:10px 0; border-bottom:1px solid var(--border); }
+  .date-row:last-child { border-bottom:none; }
+  .date-when { font-family:var(--head); text-transform:uppercase; font-size:.82rem; letter-spacing:.03em; color:var(--pink-soft); }
+  .date-title { font-size:.88rem; color:var(--text); }
+  .date-detail { font-size:.78rem; color:var(--muted); margin-top:2px; line-height:1.45; }
+
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .two > .panel { margin-bottom:18px; }
+  .offer { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:12px; }
+  .offer h3 { font-size:.85rem; color:var(--text); margin-bottom:4px; }
+  .offer p { font-size:.8rem; color:var(--muted); line-height:1.5; margin:0; }
+
+  @media (max-width: 900px){
+    .phases { grid-template-columns:1fr; gap:0; }
+    .phase { border-top:none; border-left:3px solid var(--border); padding:6px 0 10px 12px; }
+    .phase.done { border-left-color:#5a3540; } .phase.now { border-left-color:var(--pink); }
+    .tiles { grid-template-columns:repeat(2, 1fr); }
+    .tracks, .two, .offer { grid-template-columns:1fr; }
+    .people { grid-template-columns:1fr; }
+    .countdown { text-align:left; }
+    .row { grid-template-columns:minmax(96px, 40%) 1fr 26px; }
+    .date-row { grid-template-columns:1fr; gap:2px; }
+    .filters select { max-width:none; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+  <div>
+    <h1 style="font-size:1.6rem; color:var(--text);">The UK's G20 presidency</h1>
+    <p style="margin:4px 0 0; font-size:.88rem; color:var(--muted); max-width:640px; line-height:1.5;">What is being proposed and agreed on the road to the Manchester summit, and what it means for sectors of the UK economy.</p>
+  </div>
+  <div class="countdown">
+    <div class="num" id="cd-num">–</div>
+    <div class="lbl" id="cd-lbl">days to the Manchester summit</div>
+  </div>
+</div>
+
+<div id="loading-state" style="display:flex; flex-direction:column; align-items:center; padding:64px 0; gap:14px;">
+  <div class="spinner spinner-lg"></div>
+  <p style="font-size:.9rem; color:var(--muted); margin:0;">Loading…</p>
+</div>
+
+<div id="dashboard" style="display:none;">
+
+  <div class="panel">
+    <div class="panel-title" style="margin-bottom:12px;">The road to Manchester</div>
+    <div class="phases" id="phases"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">About this tracker</div>
+    <p class="panel-sub" style="font-size:.85rem; margin-bottom:12px;">
+      A running record of developments in the UK's G20 presidency, drawn from government, the Bank of England, the CBI and B20, think tanks and the press.
+      Each entry is summarised, placed in the part of the G20 it belongs to, and graded by how far it has got. It updates automatically several times a day.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:16px 36px;">
+      <div>
+        <div class="mini-title">How far has it got?</div>
+        <div style="display:flex; flex-direction:column; gap:4px; font-size:.8rem; color:var(--muted);">
+          <span><span class="badge st-signal">signal</span> &nbsp;raised or argued for, with nothing formal on the table</span>
+          <span><span class="badge st-proposal">proposal</span> &nbsp;formally put forward, or a process that has started</span>
+          <span><span class="badge st-agreed">agreed</span> &nbsp;decided, adopted or officially confirmed</span>
+        </div>
+      </div>
+      <div>
+        <div class="mini-title">What it means for a sector</div>
+        <div style="display:flex; flex-direction:column; gap:4px; font-size:.8rem; color:var(--muted);">
+          <span><span class="badge im-opportunity">opportunity</span> &nbsp;likely to help firms in the sector</span>
+          <span><span class="badge im-risk">risk</span> &nbsp;likely to add cost, constraint or uncertainty</span>
+          <span><span class="badge im-mixed">mixed</span> &nbsp;cuts both ways, or depends on the detail</span>
+        </div>
+      </div>
+      <div>
+        <div class="mini-title">Taking part</div>
+        <div style="font-size:.8rem; color:var(--muted); max-width:300px; line-height:1.5;">
+          <span class="badge flag-say">Have your say</span> &nbsp;marks a live way for businesses to respond, such as a consultation or a B20 task force.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-themes">
+    <span class="panel-title">Themes</span>
+    <div class="panel-sub">
+      How much is happening under each theme, and how far it has got:
+      <span style="white-space:nowrap;"><span class="dot" style="background:#3f3f46;"></span>signal</span>,
+      <span style="white-space:nowrap;"><span class="dot" style="background:var(--teal);"></span>proposal</span>,
+      <span style="white-space:nowrap;"><span class="dot" style="background:var(--pink);"></span>agreed</span>.
+      A pinker bar means more has been settled. The number is the total. Select a theme to see its developments.
+    </div>
+    <div id="themes" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="panel" id="p-sectors">
+    <span class="panel-title">Sector impact</span>
+    <div class="panel-sub">
+      Developments that bear on each sector of the UK economy, split into
+      <span style="white-space:nowrap;"><span class="dot" style="background:var(--teal);"></span>opportunity</span>,
+      <span style="white-space:nowrap;"><span class="dot" style="background:var(--pink);"></span>risk</span> and
+      <span style="white-space:nowrap;"><span class="dot" style="background:#caa24a;"></span>mixed</span>.
+      Select a sector to see what each development means for it.
+    </div>
+    <div class="tiles" id="sectors"></div>
+  </div>
+
+  <div class="panel" id="p-devs">
+    <span class="panel-title" id="devs-title">Latest developments</span>
+    <div class="panel-sub">Newest first. Use the filters, or select a theme, sector, group or person elsewhere on the page.</div>
+    <div class="filters">
+      <select id="f-theme" aria-label="Theme"></select>
+      <select id="f-track" aria-label="Track"></select>
+      <select id="f-sector" aria-label="Sector"></select>
+      <select id="f-status" aria-label="Status"></select>
+    </div>
+    <div class="active-filter" id="active-filter"></div>
+    <div id="devs"></div>
+    <div style="text-align:center; margin-top:12px;">
+      <button class="btn-secondary" id="more-btn" style="display:none;">Show more</button>
+    </div>
+  </div>
+
+  <div class="panel" id="p-tracks">
+    <span class="panel-title">How the presidency is organised</span>
+    <div class="panel-sub">
+      The G20 works through two main tracks, meetings of ministers, and independent engagement groups.
+      A group outlined in pink has developments recorded against it; select it to see them.
+      <span id="tracks-note"></span>
+    </div>
+    <div class="tracks" id="tracks"></div>
+  </div>
+
+  <div class="panel" id="p-people">
+    <span class="panel-title">Who to watch</span>
+    <div class="panel-sub">The people and organisations shaping the presidency, and how often each features in the developments recorded here.</div>
+    <div class="people" id="people"></div>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <span class="panel-title">Key dates</span>
+      <div id="dates" style="margin-top:8px;"></div>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Bradshaw Advisory and the G20</span>
+      <div class="panel-sub">We are working with businesses throughout the presidency. Three ways we can help:</div>
+      <div class="offer" style="grid-template-columns:1fr;">
+        <div><h3>Thought leadership</h3><p>A report or policy proposal in your name on a G20 priority where you want to lead, built on economic evidence and put in front of the UK's G20 team.</p></div>
+        <div><h3>Readiness review</h3><p>A board-ready plan, once the UK's priorities are published: what they mean for you, where to engage and what to do next.</p></div>
+        <div><h3>Intelligence briefings</h3><p>Tailored briefings through the year on emerging priorities and decisions, with clear advice on where to act and who to speak to.</p></div>
+      </div>
+      <p style="font-size:.82rem; color:var(--muted); margin:14px 0 0;">To talk it through: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function(){
+  let D = null;
+  const F = { theme:'', track:'', group:'', sector:'', status:'', person:'' };
+  let shown = 10;
+  const $ = id => document.getElementById(id);
+
+  document.addEventListener('DOMContentLoaded', load);
+
+  async function load(){
+    try{
+      const r = await fetch('/api/g20-data');
+      D = await r.json();
+      D.themeName = Object.fromEntries(D.themes.map(t=>[t.id,t.name]));
+      D.sectorName = Object.fromEntries(D.sectors.map(s=>[s.id,s.name]));
+      D.trackName = Object.fromEntries(D.tracks.map(t=>[t.id,t.name]));
+      renderAll();
+    }catch(e){ console.error(e); }
+    $('loading-state').style.display='none';
+    $('dashboard').style.display='block';
+  }
+
+  function renderAll(){
+    countdown(); phases(); selects(); themes(); sectors(); tracks(); people(); dates(); devs();
+    let s = D.meta.total ? D.meta.total + ' developments' : '';
+    if(D.meta.last_run) s += (s?' · ':'') + 'updated ' + fmt(D.meta.last_run);
+    $('header-status').textContent = s;
+  }
+
+  // ── Countdown and phases ───────────────────────────────────────────────
+  function countdown(){
+    const days = Math.ceil((new Date(D.summit_date+'T00:00:00Z') - Date.now())/86400000);
+    if(days > 0){ $('cd-num').textContent = days; }
+    else if(days > -2){ $('cd-num').textContent = 'Now'; $('cd-lbl').textContent = 'The Manchester summit is under way'; }
+    else { $('cd-num').textContent = ''; $('cd-lbl').textContent = 'The Manchester summit has concluded'; }
+  }
+  function phases(){
+    const today = new Date().toISOString().slice(0,10);
+    let cur = 0; D.phases.forEach((p,i)=>{ if(p.start <= today) cur = i; });
+    $('phases').innerHTML = D.phases.map((p,i)=>`
+      <div class="phase ${i<cur?'done':''} ${i===cur?'now':''}">
+        <div class="ph-when">${esc(p.when)}</div>
+        <div class="ph-label">${esc(p.label)}</div>
+        ${i===cur?'<div class="ph-now">We are here</div>':''}
+        <div class="ph-detail">${esc(p.detail)}</div>
+      </div>`).join('');
+  }
+
+  // ── Filters ────────────────────────────────────────────────────────────
+  function selects(){
+    const opt = (v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
+    $('f-theme').innerHTML  = opt('','All themes')  + D.themes.map(t=>opt(t.id,t.name)).join('');
+    $('f-track').innerHTML  = opt('','All tracks')  + D.tracks.map(t=>opt(t.id,t.name)).join('');
+    $('f-sector').innerHTML = opt('','All sectors') + D.sectors.map(s=>opt(s.id,s.name)).join('');
+    $('f-status').innerHTML = opt('','Any status')  + D.status_levels.map(s=>opt(s, s[0].toUpperCase()+s.slice(1))).join('');
+    $('f-theme').onchange  = e=>setF({theme:e.target.value}, false);
+    $('f-track').onchange  = e=>setF({track:e.target.value, group:''}, false);
+    $('f-sector').onchange = e=>setF({sector:e.target.value}, false);
+    $('f-status').onchange = e=>setF({status:e.target.value}, false);
+    $('more-btn').onclick = ()=>{ shown += 10; devs(); };
+  }
+  function setF(patch, scroll){
+    Object.assign(F, patch); shown = 10;
+    $('f-theme').value=F.theme; $('f-track').value=F.track; $('f-sector').value=F.sector; $('f-status').value=F.status;
+    themes(); sectors(); devs();
+    if(scroll) $('p-devs').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function matches(d){
+    if(F.theme && !(d.themes||[]).includes(F.theme)) return false;
+    if(F.track && d.track !== F.track) return false;
+    if(F.group && d.group !== F.group) return false;
+    if(F.sector && !(d.sectors||[]).some(s=>s.id===F.sector)) return false;
+    if(F.status && d.status !== F.status) return false;
+    if(F.person && !(d.stakeholders||[]).includes(F.person)) return false;
+    return true;
+  }
+
+  // ── Themes ─────────────────────────────────────────────────────────────
+  function split(items, keyFn, keys){
+    const c = Object.fromEntries(keys.map(k=>[k,0]));
+    items.forEach(i=>{ const k=keyFn(i); if(k in c) c[k]++; });
+    const tot = items.length;
+    return { tot, html: tot ? keys.map(k=>`<div class="seg-${k}" style="width:${100*c[k]/tot}%"></div>`).join('') : '' };
+  }
+  function themes(){
+    $('themes').innerHTML = D.themes.map(t=>{
+      const items = D.developments.filter(d=>(d.themes||[]).includes(t.id));
+      const s = split(items, d=>d.status, D.status_levels);
+      return `<div class="row ${F.theme===t.id?'active':''}" data-id="${t.id}" title="${esc(t.description)}">
+        <div class="row-label">${esc(t.name)}${t.priority?'<span class="uk-tag">UK priority</span>':''}</div>
+        <div class="bar">${s.html}</div><div class="row-count">${s.tot||''}</div></div>`;
+    }).join('');
+    $('themes').querySelectorAll('.row').forEach(r=>{ r.onclick=()=>setF({theme: F.theme===r.dataset.id?'':r.dataset.id}, true); });
+  }
+
+  // ── Sectors ────────────────────────────────────────────────────────────
+  function sectors(){
+    $('sectors').innerHTML = D.sectors.map(sec=>{
+      const hits = D.developments.map(d=>(d.sectors||[]).find(s=>s.id===sec.id)).filter(Boolean);
+      const s = split(hits, h=>h.impact, ['opportunity','risk','mixed']);
+      return `<button class="tile ${F.sector===sec.id?'active':''}" data-id="${sec.id}">
+        <div class="tile-name">${esc(sec.name)}</div>
+        <div class="tile-count">${s.tot} development${s.tot===1?'':'s'}</div>
+        <div class="bar">${s.html}</div></button>`;
+    }).join('');
+    $('sectors').querySelectorAll('.tile').forEach(b=>{ b.onclick=()=>setF({sector: F.sector===b.dataset.id?'':b.dataset.id}, true); });
+  }
+
+  // ── Developments ───────────────────────────────────────────────────────
+  function devs(){
+    const list = D.developments.filter(matches);
+    const bits = [];
+    if(F.theme) bits.push(D.themeName[F.theme]);
+    if(F.track) bits.push(D.trackName[F.track] + (F.group?' › '+F.group:''));
+    if(F.sector) bits.push(D.sectorName[F.sector]);
+    if(F.status) bits.push(F.status);
+    if(F.person) bits.push(F.person);
+    $('devs-title').textContent = bits.length ? 'Developments' : 'Latest developments';
+    $('active-filter').innerHTML = bits.length
+      ? `Showing ${list.length} for <strong style="color:var(--text);">${esc(bits.join(' · '))}</strong> &nbsp;<button class="clear" id="clear-f">Clear</button>` : '';
+    const c = $('clear-f'); if(c) c.onclick = ()=>setF({theme:'',track:'',group:'',sector:'',status:'',person:''}, false);
+    $('devs').innerHTML = list.length ? list.slice(0, shown).map(card).join('')
+      : `<p class="panel-sub" style="padding:14px 0;">${D.developments.length ? 'Nothing recorded for this selection yet.' : 'No developments recorded yet. The first scan may still be running; check back in a few minutes.'}</p>`;
+    $('more-btn').style.display = list.length > shown ? 'inline-flex' : 'none';
+  }
+  function card(d){
+    const where = [D.trackName[d.track], d.group].filter(Boolean).join(' › ');
+    const sec = F.sector ? (d.sectors||[]).find(s=>s.id===F.sector) : null;
+    const others = (d.sectors||[]).filter(s=>!sec || s.id!==sec.id);
+    const srcs = [{source:d.source, url:d.url}].concat(d.more_sources||[]);
+    return `<div class="dev">
+      <div class="dev-head">${esc(d.headline)}</div>
+      <div class="dev-sum">${esc(d.summary)}</div>
+      ${sec?`<div class="note ${sec.impact}"><span class="badge im-${sec.impact}">${sec.impact}</span> &nbsp;<strong style="color:var(--text);">${esc(D.sectorName[sec.id])}:</strong> ${esc(sec.note)}</div>`:''}
+      ${d.engagement?`<div class="say"><span class="badge flag-say">Have your say</span> &nbsp;${esc(d.engagement_note)}</div>`:''}
+      <div class="dev-meta">
+        <span class="badge st-${d.status}">${d.status}</span>
+        ${(d.themes||[]).map(t=>`<span class="pill">${esc(D.themeName[t]||t)}</span>`).join('')}
+        <span class="dev-where">${esc(where)}</span>
+      </div>
+      ${others.length?`<div class="dev-meta">${others.map(s=>`<span class="badge im-${s.impact}" title="${esc(s.note)}">${esc(D.sectorName[s.id])}</span>`).join('')}</div>`:''}
+      <div class="dev-src">${fmt(d.date)} · ${srcs.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)} ↗</a>`).join(' · ')}</div>
+    </div>`;
+  }
+
+  // ── Tracks ─────────────────────────────────────────────────────────────
+  function tracks(){
+    $('tracks-note').textContent = D.tracks_confirmed ? '' : ' ' + D.tracks_note;
+    $('tracks').innerHTML = D.tracks.map(t=>{
+      const items = D.developments.filter(d=>d.track===t.id);
+      const chips = t.groups.map(g=>{
+        const n = items.filter(d=>d.group===g).length;
+        return `<button class="chip ${n?'has':''}" ${n?`data-track="${t.id}" data-group="${esc(g)}"`:'disabled'}>${esc(g)}${n?' · '+n:''}</button>`;
+      }).join('');
+      return `<div class="track">
+        <button class="track-name" data-track="${t.id}">${esc(t.name)} <span style="color:var(--faint); font-family:var(--body); font-size:.74rem; text-transform:none; letter-spacing:0;">${items.length?'· '+items.length:''}</span></button>
+        <div class="track-desc">${esc(t.description)}</div>
+        <div class="chips">${chips}</div></div>`;
+    }).join('');
+    $('tracks').querySelectorAll('.track-name').forEach(b=>{ b.onclick=()=>setF({track:b.dataset.track, group:''}, true); });
+    $('tracks').querySelectorAll('.chip.has').forEach(b=>{ b.onclick=()=>setF({track:b.dataset.track, group:b.dataset.group}, true); });
+  }
+
+  // ── People and dates ───────────────────────────────────────────────────
+  function people(){
+    $('people').innerHTML = D.stakeholders.map(p=>`
+      <div class="person">
+        <div class="person-name">${esc(p.name)}</div>
+        <div class="person-role">${esc(p.role)}</div>
+        <div class="person-why">${esc(p.why)}</div>
+        <div class="person-foot">
+          ${p.mentions?`<button class="linkish" data-person="${esc(p.name)}">${p.mentions} development${p.mentions===1?'':'s'} →</button>`:'<span>No developments yet</span>'}
+          ${p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">Source ↗</a>`:''}
+        </div>
+      </div>`).join('');
+    $('people').querySelectorAll('[data-person]').forEach(b=>{ b.onclick=()=>setF({person:b.dataset.person}, true); });
+  }
+  function dates(){
+    $('dates').innerHTML = D.key_dates.map(d=>`
+      <div class="date-row">
+        <div class="date-when">${esc(d.label)}${d.status==='expected'?' <span style="color:var(--faint); font-family:var(--body); font-size:.68rem; text-transform:none;">expected</span>':''}</div>
+        <div><div class="date-title">${d.source_url?`<a href="${esc(d.source_url)}" target="_blank" rel="noopener" style="color:var(--text); text-decoration:none;">${esc(d.title)} ↗</a>`:esc(d.title)}</div>
+        <div class="date-detail">${esc(d.detail)}</div></div>
+      </div>`).join('');
+  }
+
+  function fmt(s){ if(!s) return ''; const d=new Date(s); return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+  function esc(s){ return s==null?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+})();
+</script>
+{% endblock %}
