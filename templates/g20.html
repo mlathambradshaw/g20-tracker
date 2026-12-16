@@ -6,7 +6,7 @@
     <title>G20 Tracker — Bradshaw Advisory</title>
     <meta
       name="description"
-      content="A running record of the UK's 2027 G20 presidency: what is being proposed and agreed on the road to the Manchester summit, and what it means for sectors of the UK economy."
+      content="Policy developments from the UK's 2027 G20 presidency and what they mean for UK business. By Bradshaw Advisory."
     />
     <meta name="theme-color" content="#242424" />
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any" />
@@ -48,16 +48,27 @@
 
     <main id="content">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="wrap">
-          <p class="eyebrow">UK G20 Presidency 2027</p>
-          <h1 id="hero-title">The road to Manchester.</h1>
-          <p class="strap">
-            What is being proposed and agreed in the UK's G20 presidency, and what it means for sectors of the UK economy.
-          </p>
-          <p class="byline" id="byline">A policy monitor by Bradshaw Advisory.</p>
-          <p class="hero-cta">
-            <a class="cta" href="#developments">See the latest developments</a>
-          </p>
+        <div class="wide">
+          <div class="hero-top">
+            <div class="hero-text">
+              <p class="eyebrow">UK G20 Presidency 2027</p>
+              <h1 id="hero-title">The road to Manchester.</h1>
+              <p class="strap">
+                Policy developments from the UK's G20 presidency and what they mean for UK business.
+              </p>
+              <p class="byline" id="byline">By Bradshaw Advisory.</p>
+              <p class="hero-cta">
+                <a class="cta" href="#developments">Latest developments</a>
+              </p>
+            </div>
+            <img
+              class="hero-art"
+              src="{{ url_for('static', filename='manchester.webp') }}"
+              width="1268"
+              height="1075"
+              alt="Collage of Manchester Town Hall, a crane, stacks of coins and banknotes, and a map of the North West."
+            />
+          </div>
           <div class="hero-stats">
             <article>
               <span class="num" id="stat-days">–</span>
@@ -65,53 +76,55 @@
             </article>
             <article>
               <span class="num" id="stat-total">–</span>
-              <p>developments recorded so far</p>
+              <p>developments tracked</p>
             </article>
             <article>
               <span class="num" id="stat-agreed">–</span>
-              <p>decided, adopted or officially confirmed</p>
+              <p>agreed or officially confirmed</p>
             </article>
             <article>
               <span class="num" id="stat-say">–</span>
-              <p id="stat-say-label">live ways for businesses to have their say</p>
+              <p id="stat-say-label">opportunities for business to have a say</p>
             </article>
           </div>
         </div>
       </section>
 
       <section class="chapter" id="overview" aria-labelledby="overview-title">
-        <div class="wrap">
-          <h2 id="overview-title">Where things stand.</h2>
+        <div class="wide">
+          <h2 id="overview-title">About the tracker.</h2>
           <p class="lede">
-            The UK holds the G20 presidency through 2027, ending with the leaders' summit in Manchester on 27 and 28 November.
+            The UK holds the G20 presidency for 2027. The leaders' summit is in Manchester on 27 and 28 November.
           </p>
           <p class="lede">
-            This tracker is a running record of what happens along the way. It draws on government, the Bank of England, the CBI and B20, think tanks and the press. Each entry is summarised, placed in the part of the G20 it belongs to, and graded by how far it has got.
+            This tracker follows the policy developments. We collect announcements and reporting from the government, the Bank of England, the CBI, think tanks and the press, and update the page several times a day.
           </p>
-          <div class="channel-grid band" id="phases"></div>
 
-          <h3 class="sub">How to read the tracker</h3>
+          <h3 class="sub">Timeline</h3>
+          <div class="channel-grid" id="phases" style="margin-top: 0.9rem"></div>
+
+          <h3 class="sub">Key</h3>
           <div class="grid-3" style="margin-top: 0.9rem">
             <article class="key">
-              <span class="mini-kicker">How far has it got?</span>
+              <span class="mini-kicker">Status</span>
               <ul>
-                <li><span class="tag signal">Signal</span><span>Raised or argued for, with nothing formal on the table.</span></li>
-                <li><span class="tag proposal">Proposal</span><span>Formally put forward, or a process that has started.</span></li>
-                <li><span class="tag agreed">Agreed</span><span>Decided, adopted or officially confirmed.</span></li>
+                <li><span class="tag signal">Signal</span><span>Raised or called for. Nothing formal yet.</span></li>
+                <li><span class="tag proposal">Proposal</span><span>Formally proposed, or a process has started.</span></li>
+                <li><span class="tag agreed">Agreed</span><span>Decided or officially confirmed.</span></li>
               </ul>
             </article>
             <article class="key">
-              <span class="mini-kicker">What it means for a sector</span>
+              <span class="mini-kicker">Sector impact</span>
               <ul>
-                <li><span class="tag opportunity">Opportunity</span><span>Likely to help firms in the sector.</span></li>
-                <li><span class="tag risk">Risk</span><span>Likely to add cost, constraint or uncertainty.</span></li>
-                <li><span class="tag mixed">Mixed</span><span>Cuts both ways, or depends on the detail.</span></li>
+                <li><span class="tag opportunity">Opportunity</span><span>Likely to benefit the sector.</span></li>
+                <li><span class="tag risk">Risk</span><span>Likely to add costs or uncertainty.</span></li>
+                <li><span class="tag mixed">Mixed</span><span>Could go either way.</span></li>
               </ul>
             </article>
             <article class="key">
               <span class="mini-kicker">Taking part</span>
               <p><span class="tag say">Have your say</span></p>
-              <p>Marks a live way for businesses to respond, such as a consultation or a B20 task force.</p>
+              <p>Businesses can respond, for example through a consultation or a B20 task force.</p>
             </article>
           </div>
         </div>
@@ -119,9 +132,9 @@
 
       <section class="chapter dark" id="themes" aria-labelledby="themes-title">
         <div class="wide">
-          <h2 id="themes-title">The themes.</h2>
+          <h2 id="themes-title">Developments by theme.</h2>
           <p class="lede">
-            How much is happening under each theme, and how far it has got. A pinker bar means more has been settled. Select a theme to see its developments.
+            The number of developments under each theme, split by status. Select a theme to see them.
           </p>
           <div class="legend" aria-hidden="true">
             <span><i class="seg-signal"></i>Signal</span>
@@ -134,9 +147,9 @@
 
       <section class="chapter" id="sectors" aria-labelledby="sectors-title">
         <div class="wide">
-          <h2 id="sectors-title">What it means for your sector.</h2>
+          <h2 id="sectors-title">Impact by sector.</h2>
           <p class="lede">
-            The number of developments that bear on each sector of the UK economy, and whether they look like an opportunity, a risk or a mix of the two. Select a sector to read what each one means for it.
+            The number of developments affecting each sector, and whether each is an opportunity, a risk or mixed. Select a sector to see why.
           </p>
           <div class="grid-4 sectors band" id="sector-grid"></div>
         </div>
@@ -145,7 +158,7 @@
       <section class="chapter" id="developments" aria-labelledby="developments-title" style="padding-top: 1rem">
         <div class="wide">
           <h2 id="developments-title">Latest developments.</h2>
-          <p class="lede">Newest first. Narrow the list with the filters, or by selecting a theme, sector, group or person elsewhere on the page.</p>
+          <p class="lede">Newest first. Use the filters to narrow the list.</p>
           <div class="explorer">
             <aside class="panel" aria-live="polite">
               <span class="mini-kicker">Showing</span>
@@ -171,7 +184,7 @@
         <div class="wide">
           <h2 id="structure-title">How the presidency is organised.</h2>
           <p class="lede">
-            The G20 works through two main tracks, meetings of ministers, and independent engagement groups. A group shaded pink has developments recorded against it. Select it to see them.
+            The G20 works through the Sherpa Track, the Finance Track, ministerial meetings and engagement groups. Groups in pink have developments. Select one to see them.
           </p>
           <p class="note" id="tracks-note" style="max-width: 42rem; margin: 1rem 0 0"></p>
           <div class="grid-2 band" id="track-grid"></div>
@@ -181,13 +194,13 @@
       <section class="chapter" id="people" aria-labelledby="people-title">
         <div class="wide">
           <h2 id="people-title">Who to watch.</h2>
-          <p class="lede">The people and organisations shaping the presidency, and how often each features in the developments recorded here.</p>
+          <p class="lede">The people and organisations running the presidency, with the number of developments that mention them.</p>
           <div class="grid-3 band" id="people-grid"></div>
         </div>
       </section>
 
       <section class="chapter white" id="dates" aria-labelledby="dates-title">
-        <div class="wrap">
+        <div class="wide">
           <h2 id="dates-title">Key dates.</h2>
           <div class="table-wrap" id="date-list"></div>
         </div>
@@ -196,22 +209,22 @@
       <section class="chapter dark" id="bradshaw" aria-labelledby="bradshaw-title">
         <div class="wide">
           <h2 id="bradshaw-title">Bradshaw Advisory and the G20.</h2>
-          <p class="lede">We are working with businesses throughout the presidency. There are three ways we can help.</p>
+          <p class="lede">We advise businesses on the G20 presidency. We offer three services.</p>
           <div class="grid-3 band">
             <article class="offer">
               <span class="mini-kicker">01</span>
               <h3>Thought leadership</h3>
-              <p>A report or policy proposal in your name on a G20 priority where you want to lead, built on economic evidence and put in front of the UK's G20 team.</p>
+              <p>A report or policy proposal in your name on a G20 priority, backed by economic evidence and shared with the UK's G20 team.</p>
             </article>
             <article class="offer">
               <span class="mini-kicker">02</span>
               <h3>Readiness review</h3>
-              <p>A board-ready plan, once the UK's priorities are published: what they mean for you, where to engage and what to do next.</p>
+              <p>A plan for your board once the UK publishes its priorities, setting out what they mean for you and where to engage.</p>
             </article>
             <article class="offer">
               <span class="mini-kicker">03</span>
               <h3>Intelligence briefings</h3>
-              <p>Tailored briefings through the year on emerging priorities and decisions, with clear advice on where to act and who to speak to.</p>
+              <p>Regular briefings on G20 priorities and decisions, with advice on where to act and who to speak to.</p>
             </article>
           </div>
           <p class="hero-cta">
@@ -222,7 +235,7 @@
     </main>
 
     <footer class="site-footer">
-      <div class="wrap">
+      <div class="wide">
         <p class="footer-lockup">
           <a href="https://bradshawadvisory.com/">
             <img class="logo" src="{{ url_for('static', filename='bradshaw-logo.svg') }}" alt="Bradshaw Advisory" />
@@ -231,7 +244,7 @@
         <p><strong>G20 Tracker by Bradshaw Advisory</strong></p>
         <p><a href="mailto:{{ contact_email }}">{{ contact_email }}</a> · <a href="{{ burnham_url }}">Burnham Tracker ↗</a></p>
         <p class="fine">
-          Entries are compiled and summarised automatically from published sources, and updated several times a day. Follow the source link on each entry for the original.
+          Entries are compiled automatically from published sources. Check the linked source before relying on one.
         </p>
       </div>
     </footer>

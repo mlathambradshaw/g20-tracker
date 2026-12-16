@@ -33,10 +33,6 @@
   function plural(n, word) {
     return n + " " + word + (n === 1 ? "" : "s");
   }
-  const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-  function word(n) {
-    return n >= 0 && n < WORDS.length ? WORDS[n] : String(n);
-  }
   function segments(counts, keys, total) {
     return keys
       .filter((k) => counts[k])
@@ -102,9 +98,9 @@
     countTo($("stat-total"), devs.length);
     countTo($("stat-agreed"), devs.filter((d) => d.status === "agreed").length);
     countTo($("stat-say"), say);
-    if (say === 1) $("stat-say-label").textContent = "live way for businesses to have their say";
+    if (say === 1) $("stat-say-label").textContent = "opportunity for business to have a say";
     if (D.meta.last_run) {
-      $("byline").textContent = "A policy monitor by Bradshaw Advisory. Updated " + fmtDate(D.meta.last_run) + ".";
+      $("byline").textContent = "By Bradshaw Advisory. Updated " + fmtDate(D.meta.last_run) + ".";
     }
   }
 
@@ -169,9 +165,6 @@
 
   // ── Themes ───────────────────────────────────────────────────────────────
   function themes(animate) {
-    const priorities = D.themes.filter((t) => t.priority).length;
-    $("themes-title").textContent =
-      word(D.themes.length) + " themes." + (priorities ? " " + word(priorities) + " UK priorities." : "");
     const rows = D.themes.map((t) => {
       const items = D.developments.filter((d) => (d.themes || []).includes(t.id));
       return { t, total: items.length, counts: tally(items, (d) => d.status, D.status_levels) };
@@ -294,14 +287,14 @@
     $("dev-count").textContent = list.length;
     $("dev-label").innerHTML =
       (list.length === 1 ? "development" : "developments") +
-      (bits.length ? " for <strong>" + esc(bits.join(" · ")) + "</strong>" : " in all");
+      (bits.length ? " for <strong>" + esc(bits.join(" · ")) + "</strong>" : "");
     $("clear-filters").hidden = !bits.length;
     $("dev-list").innerHTML = list.length
       ? list.slice(0, shown).map(card).join("")
       : `<p class="empty">${
           D.developments.length
-            ? "Nothing recorded for this selection yet."
-            : "No developments recorded yet. The first scan may still be running. Check back in a few minutes."
+            ? "No developments match these filters."
+            : "No developments yet. Check back shortly."
         }</p>`;
     $("more-btn").hidden = list.length <= shown;
     if (list.length > shown) $("more-btn").textContent = "Show more (" + (list.length - shown) + " remaining)";
