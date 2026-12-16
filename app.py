@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, send_from_directory
 
 load_dotenv(override=True)
 
@@ -324,6 +324,11 @@ def api_data():
     except Exception as exc:
         log.error("Error building data: %s", exc, exc_info=True)
         return jsonify({"error": "Failed to build data."}), 500
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(app.static_folder, "favicon.ico", mimetype="image/x-icon")
 
 
 @app.route("/healthz")
