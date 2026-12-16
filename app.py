@@ -14,6 +14,7 @@ background, and each page is only ever screened and extracted once.
 import hashlib
 import json
 import logging
+import mimetypes
 import os
 import re
 import threading
@@ -43,6 +44,8 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 log = logging.getLogger(__name__)
+
+mimetypes.add_type("image/webp", ".webp")
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "g20-dev-key-change-in-prod")
