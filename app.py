@@ -308,10 +308,27 @@ def _dashboard_data() -> dict:
     }
 
 
+def _asset_version() -> str:
+    """Short hash of the stylesheet and script, so browsers fetch new copies after a deploy."""
+    h = hashlib.md5()
+    for name in ("styles.css", "app.js"):
+        try:
+            with open(os.path.join(app.static_folder, name), "rb") as f:
+                h.update(f.read())
+        except OSError:
+            pass
+    return h.hexdigest()[:10]
+
+
+_ASSET_VERSION = _asset_version()
+
+
 @app.route("/")
 def index():
     return render_template(
         "g20.html",
+        data=_dashboard_data(),
+        asset_version=_ASSET_VERSION,
         burnham_url=BURNHAM_TRACKER_URL,
         contact_email=CONTACT_EMAIL,
     )
